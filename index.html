@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0b'/%3E%3Cpath d='M32 6 C34 24 40 30 58 32 C40 34 34 40 32 58 C30 40 24 34 6 32 C24 30 30 24 32 6Z' fill='%23ff4422'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gloock&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0b0b; --ink:#f1ede4; --muted:#8d8a83; --line:rgba(241,237,228,.14);
@@ -128,33 +128,18 @@ h2.big em{font-style:normal;color:var(--red)}
 @media (max-width:900px){.dict{grid-template-columns:1fr}.dict-star{width:56px;padding:0}}
 
 /* about */
-.about{display:block}
+.about{display:grid;grid-template-columns:minmax(240px,.7fr) 1.6fr;gap:clamp(30px,5vw,80px);align-items:start}
 .about-txt{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
-.band{margin:0 0 clamp(40px,6vw,80px);outline:none}
-.band-wall{position:relative;height:clamp(440px,46vw,640px);background:var(--red);overflow:hidden;isolation:isolate}
-.band-wall::before{content:"";position:absolute;inset:0;background:url(img/grunge.webp) center/cover;opacity:calc(.6 + .4*var(--n,.35));z-index:0;pointer-events:none}
-.band-wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(11,11,11,.55));z-index:0;pointer-events:none}
-.band-me{position:absolute;left:16%;bottom:-2%;height:104%;width:auto;z-index:1;transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform;user-select:none;-webkit-user-drag:none}
-.band-me.ghost{z-index:1;opacity:0;filter:brightness(0);mix-blend-mode:multiply;transition:opacity .25s}
-.band:hover .band-me.ghost,.band.fb .band-me.ghost{opacity:.38;animation:mis .22s steps(2) infinite}
-@keyframes mis{0%{translate:-7px 3px}50%{translate:5px -4px}100%{translate:-3px -2px}}
-.band-title{position:absolute;left:clamp(18px,3.5vw,54px);bottom:clamp(10px,2vw,28px);margin:0;z-index:2;font-family:"Archivo Black",var(--sans);font-weight:400;text-transform:uppercase;color:#fbf8f0;line-height:.82;letter-spacing:-.02em;
-  -webkit-mask:url(img/distress.png) 0 0/360px repeat;mask:url(img/distress.png) 0 0/360px repeat;text-shadow:0 2px 0 rgba(0,0,0,.25);transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.band-title .the{display:block;font-size:clamp(34px,5.2vw,78px);letter-spacing:-.01em}
-.band-title .nm{display:block;font-size:clamp(64px,12.4vw,190px)}
-.band-roles{position:absolute;right:clamp(18px,3.5vw,54px);top:50%;transform:translateY(-58%);margin:0;padding:0;list-style:none;z-index:2;text-align:left;
-  font-family:"Archivo Black",var(--sans);text-transform:uppercase;font-size:clamp(18px,2.1vw,32px);line-height:.98;color:#0e0d0c}
-.band-roles li{cursor:default;transition:color .15s}
-.band-roles li:hover{color:#fbf8f0}
-.band-roles li:first-child{color:#fbf8f0}
-.band-seal{position:absolute;right:clamp(18px,3.5vw,54px);top:clamp(16px,2.4vw,34px);width:clamp(74px,8vw,118px);z-index:2;color:#0e0d0c}
-.band-seal .ring{transform-origin:60px 60px;animation:spin 24s linear infinite}
-.band-seal text{font-family:var(--mono);font-size:9.6px;font-weight:700;letter-spacing:.06em;fill:currentColor}
-.band-seal .seal-id{font-family:"Archivo Black",var(--sans);font-size:38px;letter-spacing:-.04em}
-@keyframes spin{to{rotate:360deg}}
-.band figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.band .hint-me{color:var(--red)}
-@media (prefers-reduced-motion:reduce){.band-seal .ring,.band:hover .band-me.ghost{animation:none}}
+.me{margin:0;position:relative;outline:none}
+.me-frame{position:relative;aspect-ratio:3/4;background:var(--red);padding:12px;transform:rotate(-2.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  clip-path:polygon(0 1%,12% 0,40% 2%,70% 0,100% 1.5%,99% 35%,100% 70%,99% 100%,62% 98.5%,30% 100%,0 99%,1% 60%)}
+.me canvas,.me img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);display:block}
+.me canvas{background:var(--paper)}
+.me img{object-fit:cover;opacity:0;transition:opacity .6s ease;clip-path:circle(0% at 50% 40%);transition:opacity .4s,clip-path .8s cubic-bezier(.2,.8,.2,1)}
+.me:hover img,.me:focus-visible img{opacity:1;clip-path:circle(85% at 50% 40%)}
+.me:hover .me-frame{transform:rotate(0) scale(1.02)}
+.me figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.me .hint-me{color:var(--red)}
 .statement{font-family:var(--serif);font-size:clamp(28px,3.6vw,52px);line-height:1.08;margin:0}
 .statement mark{background:none;color:var(--red)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;font-size:15px}
@@ -447,12 +432,9 @@ footer a{text-decoration:none} footer a:hover{color:var(--red)}
   .shots{flex-direction:column;gap:46px;padding:0 9%}
   .shot,.shot:nth-child(2){flex:none;width:100%;height:auto;aspect-ratio:4/3.1}
   .shot:nth-child(2){width:92%;align-self:flex-end}
+  .about{grid-template-columns:1fr}
   .about-txt{grid-template-columns:1fr}
-  .band-wall{height:auto;aspect-ratio:4/5.4}
-  .band-me{left:-8%;height:auto;width:116%;bottom:12%}
-  .band-roles{right:auto;left:18px;top:18px;transform:none;font-size:12px;line-height:1.08;max-width:58%}
-  .band-seal{width:66px}
-  .band-title .the{font-size:30px}.band-title .nm{font-size:min(12.4vw,92px)}
+  .me{max-width:340px}
   .cols{grid-template-columns:1fr}
   .track{grid-template-columns:44px 1fr 30px;gap:12px;padding:22px 2px}
   .track .tg,.track .yr{display:none}
@@ -570,20 +552,12 @@ footer a{text-decoration:none} footer a:hover{color:var(--red)}
 <section class="blk" id="about">
   <div class="lab rv"><span><b>( 01 )</b> &nbsp;Liner notes</span><span>About</span></div>
   <div class="about">
-    <figure class="band rv" id="band" aria-label="Band-poster portrait of Muhammad Indra Darmawan">
-      <div class="band-wall" id="bandWall">
-        <svg class="band-seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealP" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs>
-          <g class="ring"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 5"/>
-          <text><textPath href="#sealP">SIGNAL ✦ NOISE ✦ SURABAYA ✦ EST. MMXXIII ✦</textPath></text></g>
-          <text x="60" y="73" text-anchor="middle" class="seal-id">ID</text></svg>
-        <img class="band-me ghost" src="img/me-band.webp" alt="" aria-hidden="true">
-        <img class="band-me" src="img/me-band.webp" alt="Muhammad Indra Darmawan" decoding="async">
-        <ul class="band-roles" aria-label="Roles">
-          <li>Fullstack</li><li>AI engineer</li><li>NLP research</li><li>Data</li><li>Ascendemy</li><li>UNESA</li>
-        </ul>
-        <h3 class="band-title"><span class="the">The</span><span class="nm">Darmawan</span></h3>
+    <figure class="me rv" tabindex="0" aria-label="Portrait of Indra Darmawan — hover to clear the noise">
+      <div class="me-frame">
+        <canvas id="meC" data-scene="graph" data-src="img/me-portrait.jpg" aria-hidden="true"></canvas>
+        <img src="img/me-portrait.jpg" alt="Muhammad Indra Darmawan" decoding="async">
       </div>
-      <figcaption><span>Muhammad Indra Darmawan — live, unplugged</span><span class="hint-me">hover → feedback</span></figcaption>
+      <figcaption><span>Muhammad Indra Darmawan</span><span class="hint-me">hover → signal</span></figcaption>
     </figure>
     <div class="about-txt">
     <p class="statement rv">Fullstack developer by day, NLP researcher by night. I lead AI feature development at <mark>Ascendemy</mark> and I'm writing my thesis on retrieval for mental-health counseling.</p>
@@ -829,7 +803,6 @@ function torn(el, seed, stepPx, ampPx) {
 function tearAll() {
   torn($('#paper'), 7, mobile() ? 70 : 150, mobile() ? 26 : 58);
   $$('.shot canvas').forEach((c, i) => torn(c, 30 + i, 26, 7));
-  const bw = $('#bandWall'); if (bw) torn(bw, 77, mobile() ? 8 : 11, mobile() ? 10 : 18);
 }
 
 /* ---------- procedural scenes (grayscale, then halftoned) ---------- */
@@ -1021,7 +994,7 @@ function setNoise(v, silent) {
   document.documentElement.style.setProperty('--n', NOISE.toFixed(3));
   $('#sig').textContent = 'σ ' + (.05 + .55 * NOISE).toFixed(2);
   $('#mq').style.animationDuration = (34 - 24 * NOISE).toFixed(1) + 's';
-  clearTimeout(redrawT); redrawT = setTimeout(() => { $$('.shot canvas').forEach(cv => drawDots(cv)); }, 40);
+  clearTimeout(redrawT); redrawT = setTimeout(() => { $$('.shot canvas, #meC').forEach(cv => drawDots(cv)); }, 40);
   Lab.update(); store.set('noise', v);
 }
 dial.addEventListener('input', e => setNoise(e.target.value));
@@ -1062,18 +1035,7 @@ $$('.shot').forEach(sh => {
 });
 
 /* ---------- portrait: tap to reveal on touch ---------- */
-/* band poster: depth parallax + tap feedback */
-(() => {
-  const b = $('#band'), w = $('#bandWall'); if (!b) return;
-  const me = $$('.band-me', b), tt = $('.band-title', b);
-  if (!reduce) w.addEventListener('pointermove', e => {
-    const r = w.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
-    me.forEach(m => m.style.transform = `translate(${(-dx * 14).toFixed(1)}px,${(-dy * 8).toFixed(1)}px)`);
-    tt.style.transform = `translate(${(dx * 22).toFixed(1)}px,${(dy * 10).toFixed(1)}px)`;
-  });
-  w.addEventListener('pointerleave', () => { me.forEach(m => m.style.transform = ''); tt.style.transform = ''; });
-  b.addEventListener('click', () => { b.classList.add('fb'); setTimeout(() => b.classList.remove('fb'), 700); });
-})();
+$('.me') && $('.me').addEventListener('click', e => { const m = e.currentTarget; const im = m.querySelector('img'); const on = im.style.opacity === '1'; im.style.opacity = on ? '' : '1'; im.style.clipPath = on ? '' : 'circle(85% at 50% 40%)'; });
 
 /* ---------- tracklist accordion ---------- */
 $$('.track').forEach(t => {
@@ -1254,7 +1216,8 @@ const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;'
 function renderDisco() { $$('#dgrid canvas').forEach(cv => halftone(cv, cv.dataset.scene, null, 60)); }
 
 /* ---------- boot ---------- */
-function layout() { fit(); tearAll(); renderShots(); renderDisco(); Lab.update(); }
+function renderMe() { const c = $('#meC'); if (c) halftone(c, c.dataset.scene, c.dataset.src, 64); }
+function layout() { fit(); tearAll(); renderShots(); renderDisco(); renderMe(); Lab.update(); }
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
 fit(); tearAll(); layout(); // draw right away, redraw once fonts are in
 (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(() => {
