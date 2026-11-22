@@ -7,6 +7,12 @@
 <meta name="description" content="Muhammad Indra Darmawan — Fullstack Developer & AI Engineer based in Surabaya. NLP, RAG, Laravel, React.">
 <meta property="og:title" content="Indra Darmawan — Signal / Noise">
 <meta property="og:description" content="Fullstack Developer & AI Engineer · Based in Surabaya">
+<meta property="og:image" content="https://indradarmawan2202.github.io/img/me-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://indradarmawan2202.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://indradarmawan2202.github.io/img/me-og.jpg">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0b'/%3E%3Cpath d='M32 6 C34 24 40 30 58 32 C40 34 34 40 32 58 C30 40 24 34 6 32 C24 30 30 24 32 6Z' fill='%23ff4422'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,6 +89,7 @@ a{color:inherit}
 .shot:nth-child(2){transform:rotate(3deg) translateY(6%);flex-basis:29%;height:74%}
 .shot:nth-child(3){transform:rotate(-1.5deg) translateY(-2%)}
 .shot:hover{transform:rotate(0) scale(1.03);z-index:3}
+.shot:nth-child(2) figcaption{bottom:auto;top:-24px}
 .shot figcaption{position:absolute;left:0;bottom:-30px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#130907;text-transform:uppercase;white-space:nowrap}
 
 /* ===== marquee ===== */
@@ -121,7 +128,18 @@ h2.big em{font-style:normal;color:var(--red)}
 @media (max-width:900px){.dict{grid-template-columns:1fr}.dict-star{width:56px;padding:0}}
 
 /* about */
-.about{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.about{display:grid;grid-template-columns:minmax(240px,.7fr) 1.6fr;gap:clamp(30px,5vw,80px);align-items:start}
+.about-txt{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.me{margin:0;position:relative;outline:none}
+.me-frame{position:relative;aspect-ratio:3/4;background:var(--red);padding:12px;transform:rotate(-2.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  clip-path:polygon(0 1%,12% 0,40% 2%,70% 0,100% 1.5%,99% 35%,100% 70%,99% 100%,62% 98.5%,30% 100%,0 99%,1% 60%)}
+.me canvas,.me img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);display:block}
+.me canvas{background:var(--paper)}
+.me img{object-fit:cover;opacity:0;transition:opacity .6s ease;clip-path:circle(0% at 50% 40%);transition:opacity .4s,clip-path .8s cubic-bezier(.2,.8,.2,1)}
+.me:hover img,.me:focus-visible img{opacity:1;clip-path:circle(85% at 50% 40%)}
+.me:hover .me-frame{transform:rotate(0) scale(1.02)}
+.me figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.me .hint-me{color:var(--red)}
 .statement{font-family:var(--serif);font-size:clamp(28px,3.6vw,52px);line-height:1.08;margin:0}
 .statement mark{background:none;color:var(--red)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;font-size:15px}
@@ -415,6 +433,8 @@ footer a{text-decoration:none} footer a:hover{color:var(--red)}
   .shot,.shot:nth-child(2){flex:none;width:100%;height:auto;aspect-ratio:4/3.1}
   .shot:nth-child(2){width:92%;align-self:flex-end}
   .about{grid-template-columns:1fr}
+  .about-txt{grid-template-columns:1fr}
+  .me{max-width:340px}
   .cols{grid-template-columns:1fr}
   .track{grid-template-columns:44px 1fr 30px;gap:12px;padding:22px 2px}
   .track .tg,.track .yr{display:none}
@@ -481,7 +501,7 @@ footer a{text-decoration:none} footer a:hover{color:var(--red)}
   <div class="paper" id="paper"></div>
   <div class="shots">
     <figure class="shot"><canvas data-scene="code" aria-hidden="true"></canvas><figcaption>Fig.01 — def expand(q, kg)</figcaption></figure>
-    <figure class="shot"><canvas data-scene="graph" aria-hidden="true"></canvas><figcaption>Fig.02 — knowledge, linked</figcaption></figure>
+    <figure class="shot"><canvas data-scene="graph" data-src="img/me-square.jpg" role="img" aria-label="Portrait of Indra Darmawan"></canvas><figcaption>Fig.02 — the human behind it</figcaption></figure>
     <figure class="shot"><canvas data-scene="stage" aria-hidden="true"></canvas><figcaption>Fig.03 — debugging to post-hardcore</figcaption></figure>
   </div>
 </section>
@@ -532,6 +552,14 @@ footer a{text-decoration:none} footer a:hover{color:var(--red)}
 <section class="blk" id="about">
   <div class="lab rv"><span><b>( 01 )</b> &nbsp;Liner notes</span><span>About</span></div>
   <div class="about">
+    <figure class="me rv" tabindex="0" aria-label="Portrait of Indra Darmawan — hover to clear the noise">
+      <div class="me-frame">
+        <canvas id="meC" data-scene="graph" data-src="img/me-portrait.jpg" aria-hidden="true"></canvas>
+        <img src="img/me-portrait.jpg" alt="Muhammad Indra Darmawan" loading="lazy">
+      </div>
+      <figcaption><span>Muhammad Indra Darmawan</span><span class="hint-me">hover → signal</span></figcaption>
+    </figure>
+    <div class="about-txt">
     <p class="statement rv">Fullstack developer by day, NLP researcher by night. I lead AI feature development at <mark>Ascendemy</mark> and I'm writing my thesis on retrieval for mental-health counseling.</p>
     <div class="cols rv">
       <div>
@@ -548,6 +576,7 @@ footer a{text-decoration:none} footer a:hover{color:var(--red)}
         <h4>Open to</h4>
         <p>Freelance work &amp; research collaborations.</p>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -888,11 +917,16 @@ async function halftone(cv, scene, src, cellDiv = 82) {
   let drawn = false;
   if (src) { try { const im = await loadImg(src); const k = Math.max(w / im.width, h / im.height); sc.drawImage(im, (w - im.width * k) / 2, (h - im.height * k) / 2, im.width * k, im.height * k); drawn = true; } catch (e) {} }
   if (!drawn) (SCENES[scene] || SCENES.code)(sc, w, h, +(cv.dataset.seed || 0));
-  const cell = Math.max(4, w / cellDiv), gw = Math.ceil(w / cell) + 1, gh = Math.ceil(h / cell) + 1;
+  if (drawn) cellDiv = Math.round(cellDiv * 1.35);   // photos need finer dots to keep a face readable
+  const cell = Math.max(3.5, w / cellDiv), gw = Math.ceil(w / cell) + 1, gh = Math.ceil(h / cell) + 1;
   const g = document.createElement('canvas'); g.width = gw; g.height = gh; const gc = g.getContext('2d');
   gc.imageSmoothingQuality = 'high'; gc.drawImage(s, 0, 0, w, h, 0, 0, w / cell, h / cell);
   const d = gc.getImageData(0, 0, gw, gh).data, lum = new Float32Array(gw * gh);
-  for (let i = 0; i < gw * gh; i++) { const l = (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) / 255; lum[i] = Math.min(1, Math.max(0, (l - .5) * 1.4 + .5)); }
+  for (let i = 0; i < gw * gh; i++) lum[i] = (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) / 255;
+  if (drawn) { // photo: auto-levels (2nd–98th percentile) + gamma lift so mid-tones (faces) survive
+    const srt = Float32Array.from(lum).sort(), lo = srt[Math.floor(srt.length * .02)], hi = srt[Math.floor(srt.length * .98)], rg = Math.max(.05, hi - lo);
+    for (let i = 0; i < lum.length; i++) lum[i] = Math.pow(Math.min(1, Math.max(0, (lum[i] - lo) / rg)), .72);
+  } else for (let i = 0; i < lum.length; i++) lum[i] = Math.min(1, Math.max(0, (lum[i] - .5) * 1.4 + .5));
   cv._ht = { w, h, dpr, cell, gw, gh, lum };
   drawDots(cv);
 }
@@ -960,7 +994,7 @@ function setNoise(v, silent) {
   document.documentElement.style.setProperty('--n', NOISE.toFixed(3));
   $('#sig').textContent = 'σ ' + (.05 + .55 * NOISE).toFixed(2);
   $('#mq').style.animationDuration = (34 - 24 * NOISE).toFixed(1) + 's';
-  clearTimeout(redrawT); redrawT = setTimeout(() => { $$('.shot canvas').forEach(cv => drawDots(cv)); }, 40);
+  clearTimeout(redrawT); redrawT = setTimeout(() => { $$('.shot canvas, #meC').forEach(cv => drawDots(cv)); }, 40);
   Lab.update(); store.set('noise', v);
 }
 dial.addEventListener('input', e => setNoise(e.target.value));
@@ -999,6 +1033,9 @@ $$('.shot').forEach(sh => {
     halftone(cv, cv.dataset.scene, cv.dataset.src); toast('re-rolled ✦');
   });
 });
+
+/* ---------- portrait: tap to reveal on touch ---------- */
+$('.me') && $('.me').addEventListener('click', e => { const m = e.currentTarget; const im = m.querySelector('img'); const on = im.style.opacity === '1'; im.style.opacity = on ? '' : '1'; im.style.clipPath = on ? '' : 'circle(85% at 50% 40%)'; });
 
 /* ---------- tracklist accordion ---------- */
 $$('.track').forEach(t => {
@@ -1179,7 +1216,8 @@ const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;'
 function renderDisco() { $$('#dgrid canvas').forEach(cv => halftone(cv, cv.dataset.scene, null, 60)); }
 
 /* ---------- boot ---------- */
-function layout() { fit(); tearAll(); renderShots(); renderDisco(); Lab.update(); }
+function renderMe() { const c = $('#meC'); if (c) halftone(c, c.dataset.scene, c.dataset.src, 64); }
+function layout() { fit(); tearAll(); renderShots(); renderDisco(); renderMe(); Lab.update(); }
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
 fit(); tearAll(); layout(); // draw right away, redraw once fonts are in
 (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(() => {
