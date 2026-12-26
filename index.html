@@ -253,12 +253,7 @@ h2.big em{font-style:normal;color:var(--red)}
 .cr-n{font-weight:700;font-size:14.5px;line-height:1.3}
 .cr-r{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color .3s}
 .cr:hover .cr-r{color:#120a08}
-.stackband{margin-top:70px;background:var(--red);color:#120a08;overflow:hidden;transform:rotate(1.2deg);border-top:2px solid var(--bg);border-bottom:2px solid var(--bg)}
-.stack-m{display:flex;width:max-content;animation:mq 34s linear infinite reverse;padding:16px 0}
-.stk{display:flex;align-items:center;gap:12px;padding:0 26px;white-space:nowrap;font-family:var(--serif);font-size:24px;text-transform:uppercase}
-.stk i{width:30px;height:30px;flex:none;background:#120a08;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.stk b{font-weight:400;color:#f1ede4;font-size:.75em;margin-left:14px}
-@media (max-width:900px){.credits{grid-template-columns:1fr 1fr}.mk{height:64px}.mk .wm{font-size:clamp(15px,4.6vw,21px);overflow-wrap:normal;white-space:nowrap}.stk{font-size:19px}.stk i{width:24px;height:24px}}
+@media (max-width:900px){.credits{grid-template-columns:1fr 1fr}.mk{height:64px}.mk .wm{font-size:clamp(15px,4.6vw,21px);overflow-wrap:normal;white-space:nowrap}}
 
 /* contact */
 .contact{padding:150px var(--pad) 50px;position:relative;overflow:hidden}
@@ -586,10 +581,10 @@ footer a{text-decoration:none} footer a:hover{color:var(--red)}
   <div class="lab rv"><span><b>( 02 )</b> &nbsp;Side A</span><span>Selected work</span></div>
   <h2 class="big rv">Track<em>list</em></h2>
   <div class="tracks">
-    <div class="track rv open" data-scene="quiz" role="button" tabindex="0" aria-expanded="true"><span class="no">01</span><span class="tt">Question Generator AI<span class="ds">Generates 9 question types with Bloom's-taxonomy calibration and structured JSON output. Also does auto-scored quizzes, render-from-data chart questions, and Word/PDF export.<span class="stk-s">React · Express · Gemini API<span class="stk-s">Python · Knowledge Graph · RAG · LLM</span></span></span></span><span class="tg">EdTech · GenAI</span><span class="yr">2026</span><span class="ar">↗</span></div>
-    <div class="track rv" data-scene="bars" role="button" tabindex="0" aria-expanded="false"><span class="no">02</span><span class="tt">AI Learning Report<span class="ds">Turns students' exam attempts into structured learning reports. Runs async on queues, stores results in a JSONB schema, built on a Strategy Pattern architecture.<span class="stk-s">Laravel · PostgreSQL · Queues · LLM API</span></span></span><span class="tg">Ascendemy</span><span class="yr">2026</span><span class="ar">↗</span></div>
-    <div class="track rv" data-scene="graph" role="button" tabindex="0" aria-expanded="false"><span class="no">03</span><span class="tt">EAQE<span class="ds">Entity-Aware Query Expansion over a knowledge graph, inside a RAG pipeline for mental-health counseling, evaluated against retrieval baselines.</span></span><span class="tg">Thesis · NLP</span><span class="yr">2026</span><span class="ar">↗</span></div>
-    <div class="track rv" data-scene="links" role="button" tabindex="0" aria-expanded="false"><span class="no">04</span><span class="tt">Affiliate System<span class="ds">Referral links, commission tracking and a partner panel, built with Livewire 3, Filament 4 and PostgreSQL.<span class="stk-s">Livewire 3 · Filament 4 · PostgreSQL</span></span></span><span class="tg">Ascendemy</span><span class="yr">2026</span><span class="ar">↗</span></div>
+    <div class="track rv open" data-scene="quiz" role="button" tabindex="0" aria-expanded="true"><span class="no">01</span><span class="tt">Question Generator AI<span class="ds">Helps teachers turn their material into ready-to-use exams: 9 question types, auto-scored quizzes, and Word/PDF export.<span class="stk-s">React · Express · Gemini API</span></span></span><span class="tg">EdTech · GenAI</span><span class="yr">2026</span><span class="ar">↗</span></div>
+    <div class="track rv" data-scene="bars" role="button" tabindex="0" aria-expanded="false"><span class="no">02</span><span class="tt">AI Learning Report<span class="ds">Turns each student's exam attempts into a clear, structured report, so teachers don't have to go through the results one by one.<span class="stk-s">Laravel · PostgreSQL · Queues · LLM API</span></span></span><span class="tg">Ascendemy</span><span class="yr">2026</span><span class="ar">↗</span></div>
+    <div class="track rv" data-scene="graph" role="button" tabindex="0" aria-expanded="false"><span class="no">03</span><span class="tt">EAQE<span class="ds">Helps a counseling assistant find the right sources for everyday questions, so every answer can be checked. Undergraduate thesis, in progress.<span class="stk-s">Python · Knowledge Graph · RAG · LLM</span></span></span><span class="tg">Thesis · NLP</span><span class="yr">2026</span><span class="ar">↗</span></div>
+    <div class="track rv" data-scene="links" role="button" tabindex="0" aria-expanded="false"><span class="no">04</span><span class="tt">Affiliate System<span class="ds">Lets partners share referral links and follow their own commissions in one panel, while the platform tracks every referral.<span class="stk-s">Livewire 3 · Filament 4 · PostgreSQL</span></span></span><span class="tg">Ascendemy</span><span class="yr">2026</span><span class="ar">↗</span></div>
   </div>
   <a class="more" href="https://github.com/indradarmawan2202" target="_blank" rel="noopener">More on GitHub ↗</a>
 </section>
@@ -653,8 +648,6 @@ footer a{text-decoration:none} footer a:hover{color:var(--red)}
     <div class="cr"><div class="mk" data-logo="img/logos/mbkm.png"><span class="wm">MBKM</span></div><div class="cr-n">Kampus Merdeka</div><div class="cr-r">Internship · 2026</div></div>
   </div>
 </section>
-
-<div class="stackband" aria-label="Tech stack"><div class="stack-m" id="stackM"></div></div>
 
 <!-- ============ GEAR ============ -->
 <section class="blk" id="gear">
@@ -956,13 +949,9 @@ $$('.mk[data-logo]').forEach(mk => {
   im.onload = () => { const i = document.createElement('i'); i.style.setProperty('--m', `url("${src}")`); mk.appendChild(i); mk.classList.add('has-logo'); };
   im.src = src;
 });
-const STACK = [['python','Python'],['pytorch','PyTorch'],['scikitlearn','scikit-learn'],['pandas','Pandas'],['huggingface','Hugging Face'],['googlegemini','Gemini'],
-  ['laravel','Laravel'],['livewire','Livewire'],['react','React'],['typescript','TypeScript'],['express','Express'],['tailwindcss','Tailwind'],['postgresql','PostgreSQL']];
-const stk = STACK.map(([f, n]) => `<span class="stk"><i style="--m:url('img/stack/${f}.svg')"></i>${n}<b>✦</b></span>`).join('');
-$('#stackM').innerHTML = stk + stk;
 
 /* ---------- marquee ---------- */
-const words = ['RAG', 'Laravel', 'PyTorch', 'Structured LLM output', 'React', 'Evaluation first', 'Knowledge graphs', 'Surabaya'];
+const words = ['AI features', 'Web apps', 'Exam tools', 'Learning reports', 'Partner panels', 'Evaluation first', 'Surabaya'];
 const chunk = words.map(w => `<span>${w}<i>✦</i></span>`).join('');
 $('#mq').innerHTML = chunk + chunk;
 
@@ -1116,17 +1105,17 @@ setNoise(store.get('noise', 35));
 /* ---------- DISCOGRAPHY ---------- */
 const PROJECTS = [
   { title: 'Question Generator AI', cats: ['ai', 'web'], year: '2026', role: 'AI features lead · Ascendemy', scene: 'quiz', priv: true,
-    short: 'Generates 9 question types with Bloom\'s-taxonomy calibration and structured JSON output.',
+    short: 'Helps teachers turn their material into ready-to-use exams.',
     desc: 'An AI question generator for teachers. Gemini returns schema-validated JSON per question type, and the server normalises, shuffles and validates every batch before it reaches the UI.',
     bullets: ['9 question types: MCQ, matching, fill-the-table, cause & effect, ordering…', 'auto-scored quiz mode', 'render-from-data chart questions', 'Word / PDF export with custom letterhead'],
     stack: ['React', 'Express', 'Gemini API', 'JSON schema'] },
   { title: 'AI Learning Report', cats: ['ai', 'web'], year: '2026', role: 'Ascendemy', scene: 'bars', priv: true,
-    short: 'Turns students\' exam attempts into structured learning reports.',
+    short: 'Turns each student\'s exam attempts into a clear, structured report.',
     desc: 'Analyses exam attempts on the CBT platform and produces a structured report per student.',
     bullets: ['async processing on Laravel queues', 'JSONB schema for report payloads', 'Strategy Pattern architecture for report types'],
     stack: ['Laravel', 'PostgreSQL', 'Queues', 'LLM API'] },
   { title: 'EAQE', cats: ['ai', 'research'], year: '2026', role: 'Undergraduate thesis · KDD UNESA', scene: 'graph', priv: true,
-    short: 'Entity-Aware Query Expansion over a knowledge graph, inside a RAG pipeline.',
+    short: 'Finds the right sources for counseling questions, so answers can be checked.',
     desc: 'A RAG pipeline for mental-health counseling: link the entities in a question, expand the query through a knowledge graph, retrieve, then generate an answer grounded in sources you can check.',
     bullets: ['entity linking → KG expansion → retrieval → LLM', 'evaluated against retrieval baselines'],
     stack: ['Python', 'Knowledge Graph', 'RAG', 'LLM'] },
@@ -1136,7 +1125,7 @@ const PROJECTS = [
     bullets: ['ticket-based report tracking', 'triage by category & urgency', 'in-app notifications, news and public statistics', 'Filament admin panel', 'rebuilt from a legacy native-PHP app'],
     stack: ['Laravel 13', 'Filament 5', 'Breeze', 'Tailwind'] },
   { title: 'Affiliate System', cats: ['web'], year: '2026', role: 'Ascendemy', scene: 'links', priv: true,
-    short: 'Referral links, commission tracking and a partner panel.',
+    short: 'Lets partners share referral links and follow their own commissions.',
     desc: 'An affiliate programme for the CBT platform: referral links, commission tracking and a partner-facing panel.',
     bullets: ['referral link generation & attribution', 'commission tracking', 'partner panel'],
     stack: ['Livewire 3', 'Filament 4', 'PostgreSQL'] },
